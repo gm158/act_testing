@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --color-green: #168b39;
+  --color-green-dark: #075b24;
+  --color-green-deep: #064b20;
+  --color-mint: #f2faf4;
+  --color-mint2: #e8f5eb;
+  --color-orange: #ff8500;
+  --color-ink: #18251c;
+  --color-muted: #77827a;
+  --color-line: #e5eee7;
+  --font-sans: "Inter", Arial, sans-serif;
+  --shadow-soft: 0 8px 28px rgba(15,65,30,.07);
+  --shadow-mark: 0 4px 10px #168b3930;
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+  body { @apply bg-[#f8fbf8] text-ink text-sm m-0; }
+  h1, h2, p { margin-top: 0; }
+  button { cursor: pointer; }
+  button:focus-visible, input:focus-visible,
+  select:focus-visible, textarea:focus-visible {
+    outline: 3px solid #ffb65e;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .brand-mark {
+    @apply inline-grid place-items-center w-[34px] h-[34px] rounded-[10px]
+           bg-green text-white font-extrabold text-[19px] shadow-mark;
+  }
+  .btn {
+    @apply border-0 rounded-[10px] px-[17px] py-3 font-bold inline-flex
+           items-center justify-center gap-3 transition;
+  }
+  .btn:hover { transform: translateY(-1px); filter: brightness(.98); }
+  .btn-green { @apply bg-green text-white; }
+  .btn-outline { @apply bg-white border border-[#b9d8c1] text-green-dark; }
+  .eyebrow { @apply text-[10px] font-extrabold tracking-[1.35px] text-green; }
+  .muted-small { @apply text-[11px] text-muted; }
+  .chip {
+    @apply whitespace-nowrap border border-[#dce9df] bg-white text-[#637168]
+           rounded-[30px] px-[15px] py-[7px] text-[11px];
+  }
+  .chip.selected { @apply bg-green border-green text-white; }
+  .status-pill {
+    @apply inline-block px-[9px] py-[5px] rounded-[30px] text-[10px] font-bold
+           bg-[#fff1d6] text-[#a46a00];
+  }
+  .status-green { @apply bg-[#e3f5e7] text-[#16823a]; }
+  .status-blue  { @apply bg-[#e8f1ff] text-[#3568ad]; }
+  .food-image   { @apply h-[145px] w-full object-cover bg-[#e9f3eb]; }
+  .search-box {
+    @apply flex items-center gap-[10px] border border-line bg-white
+           rounded-[10px] px-[13px] min-w-0 flex-1;
+  }
+  .search-box span { @apply text-[23px] text-green; }
+  .search-box input {
+    @apply border-0 outline-0 py-3 w-full min-w-0 bg-transparent;
+  }
+  .settings-item {
+    @apply w-full flex items-center text-left gap-[13px] p-4 border-0
+           border-b border-line bg-white text-ink;
+  }
+  .settings-item:last-child { border: 0; }
+  .settings-icon {
+    @apply w-[35px] h-[35px] grid place-items-center rounded-[9px]
+           bg-mint text-green text-[17px];
+  }
+  .empty-state {
+    @apply bg-white border border-dashed border-[#cfe0d2] rounded-xl
+           px-[18px] py-[35px] text-center text-muted text-xs;
+  }
+  .empty-state span { @apply block text-[32px] mb-2; }
+}
+
+/* @utility md\:hidden { display: none; } */
